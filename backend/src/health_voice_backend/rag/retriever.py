@@ -171,7 +171,8 @@ class HybridRetriever:
 
         # 1. Keyword match scores (BM25)
         if query_tokens and self._keyword_index is not None:
-            keyword_scores = [float(score) for score in self._keyword_index.get_scores(query_tokens)]
+            raw_keyword_scores = self._keyword_index.get_scores(query_tokens)
+            keyword_scores = [float(score) for score in raw_keyword_scores]
         else:
             keyword_scores = [0.0] * len(chunks)
 
