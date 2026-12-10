@@ -28,9 +28,11 @@ export function GuidelineUploadDrawer({
   const deleteMutation = useDeleteGuidelineMutation();
 
   const filteredGuidelines = useMemo(() => {
-    const q = filterText.trim().toLowerCase();
-    if (!q) return guidelines;
-    return guidelines.filter((g) => g.guideline_title.toLowerCase().includes(q));
+    const searchQuery = filterText.trim().toLowerCase();
+    if (!searchQuery) return guidelines;
+    return guidelines.filter((guideline) =>
+      guideline.guideline_title.toLowerCase().includes(searchQuery),
+    );
   }, [guidelines, filterText]);
 
   const handleFileChange = async (event: React.ChangeEvent<HTMLInputElement>) => {

@@ -26,15 +26,17 @@ export function RecentGuidancePanel({ entries, onSelect }: RecentGuidancePanelPr
   const [filter, setFilter] = useState<HistoryFilter>("all");
 
   const filteredEntries = useMemo(() => {
-    const q = search.trim().toLowerCase();
+    const searchQuery = search.trim().toLowerCase();
     return entries.filter((entry) => {
-      const r = entry.response;
-      if (filter === "grounded" && !r.grounded) return false;
-      if (filter === "escalated" && !r.safety.requires_escalation) return false;
-      if (filter === "refused" && !r.refused) return false;
-      if (!q) return true;
-      const citeText = r.citations.map((c) => c.label).join(" ");
-      return `${r.question} ${r.answer} ${citeText}`.toLowerCase().includes(q);
+      const answerData = entry.response;
+      if (filter === "grounded" && !answerData.grounded) return false;
+      if (filter === "escalated" && !answerData.safety.requires_escalation) return false;
+      if (filter === "refused" && !answerData.refused) return false;
+      if (!searchQuery) return true;
+      const citationLabels = answerData.citations.map((citation) => citation.label).join(" ");
+      return `${answerData.question} ${answerData.answer} ${citationLabels}`
+        .toLowerCase()
+        .includes(searchQuery);
     });
   }, [entries, search, filter]);
 

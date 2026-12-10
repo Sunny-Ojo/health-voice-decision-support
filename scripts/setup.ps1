@@ -1,4 +1,4 @@
-﻿<#
+<#
 .SYNOPSIS
     One-time interactive Docker bootstrap for Health Worker Voice Decision Support.
 .DESCRIPTION

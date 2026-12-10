@@ -48,35 +48,35 @@ def _build_excerpt(text: str, max_chars: int = 220) -> str:
     return cleaned[: max_chars - 3].rstrip() + "..."
 
 
-def _format_context(retrieved: list[RetrievedChunk]) -> str:
-    blocks: list[str] = []
-    for idx, item in enumerate(retrieved, start=1):
-        c = item.chunk
-        blocks.append(
-            f"Excerpt {idx} — [{c.guideline_title}, p. {c.page_number}] "
-            f"(Section: {c.section}):\n{c.text}"
+def _format_guideline_excerpts(retrieved_matches: list[RetrievedChunk]) -> str:
+    excerpt_blocks: list[str] = []
+    for index, match in enumerate(retrieved_matches, start=1):
+        chunk = match.chunk
+        excerpt_blocks.append(
+            f"Excerpt {index} — [{chunk.guideline_title}, p. {chunk.page_number}] "
+            f"(Section: {chunk.section}):\n{chunk.text}"
         )
-    return "\n\n".join(blocks)
+    return "\n\n".join(excerpt_blocks)
 
 
-def _build_citations(retrieved: list[RetrievedChunk]) -> list[Citation]:
+def _build_citations(retrieved_matches: list[RetrievedChunk]) -> list[Citation]:
     seen_pages: set[tuple[str, int]] = set()
     citations: list[Citation] = []
-    for item in retrieved:
-        c = item.chunk
-        page_key = (c.document_id, c.page_number)
+    for match in retrieved_matches:
+        chunk = match.chunk
+        page_key = (chunk.document_id, chunk.page_number)
         if page_key in seen_pages:
             continue
         seen_pages.add(page_key)
         citations.append(
             Citation(
-                label=f"[{c.guideline_title}, p. {c.page_number}]",
-                chunk_id=c.chunk_id,
-                document_id=c.document_id,
-                guideline_title=c.guideline_title,
-                page_number=c.page_number,
-                section=c.section,
-                excerpt=_build_excerpt(c.text),
+                label=f"[{chunk.guideline_title}, p. {chunk.page_number}]",
+                chunk_id=chunk.chunk_id,
+                document_id=chunk.document_id,
+                guideline_title=chunk.guideline_title,
+                page_number=chunk.page_number,
+                section=chunk.section,
+                excerpt=_build_excerpt(chunk.text),
             )
         )
     return citations
@@ -181,7 +181,7 @@ class RAGService:
 
         user_prompt = (
             f"<health_worker_question>\n{cleaned_question}\n</health_worker_question>\n\n"
-            f"<approved_guideline_excerpts>\n{_format_context(retrieved)}\n"
+            f"<approved_guideline_excerpts>\n{_format_guideline_excerpts(retrieved)}\n"
             f"</approved_guideline_excerpts>"
         )
         llm_response = await self._llm_provider.generate(

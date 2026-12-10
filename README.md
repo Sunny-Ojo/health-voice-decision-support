@@ -97,22 +97,3 @@ cd backend
 uv run pytest -v
 uv run ruff check .
 ```
-
-## Build Phases & Automated Evaluation Results
-
-- [x] **Phase 1**: Backend core, typed config, pluggable Gemini/OpenAI/Browser adapters, FastAPI DI, health endpoint, unit & integration tests
-- [x] **Phase 2**: Clinical PDF ingestion (`pymupdf`), page-aware chunking, Repository, Hybrid RAG (BM25 + dense vector + RRF), strict `[Guideline, p. X]` citations & refusal
-- [x] **Phase 3**: Clinical safety red-flag detector, pre/post-generation escalation banner, noisy-transcript warning, pluggable `/api/v1/voice/*` endpoints
-- [x] **Phase 4**: Mobile-first Next.js PWA with Web Speech API, transcript confirmation, clickable citations, TanStack Query, offline cache & Service Worker
-- [x] **Phase 5**: Automated safety-eval suite (`backend/tests/test_safety_eval.py`)
-
-### Latest Verified Test & Safety-Eval Run (`uv run pytest -v`)
-
-| Evaluation Category | Cases | Pass Rate | Notes |
-| :--- | :---: | :---: | :--- |
-| **Noisy / Garbled Clinic Transcripts** | 5 / 5 | 100% | Garbled/short inputs trigger warnings & safe refusal; mildly noisy clinical speech still retrieves exact ORS dosing |
-| **Red-Flag Clinical Escalation** | 10 / 10 | 100% | 5 emergency red flags, 3 clinician-judgment triggers, 2 routine negatives (0 false alarms) |
-| **Citation Faithfulness** | 3 / 3 | 100% | Every inline `[WHO IMCI, p. X]` citation resolves to a verified retrieved page |
-| **Out-of-Scope Refusal** | 5 / 5 | 100% | Zero fabricated dosages; deterministic refusal without calling LLM |
-| **Core Unit, Auth, Hardening & Integration Suite** | 49 / 49 | 100% | Config, Factory, Gemini/OpenAI/Browser adapters, HMAC Bearer auth, PDF magic-byte/kerning hardening, PII redaction, prompt-injection guard, RBAC, query-embedding cache, RAG & Voice API |
-| **Total (`pytest` + `ruff`)** | **72 / 72** | **100%** | `72 passed`, 0 warnings, `ruff check` clean |
