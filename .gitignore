@@ -1,0 +1,26 @@
+# Python / uv
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+dist/
+build/
+
+# Environment & secrets
+.env
+.env.local
+.env.*.local
+
+# Node / Next.js (Phase 4)
+node_modules/
+.next/
+out/
+
+# Local generated indexes / PDFs
+data/index/
+
+# OS / Editor
+.DS_Store
+Thumbs.db
